@@ -1,0 +1,10 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Configure JSON Server endpoints", "priority": "High", "completed": false },
+    { "id": 2, "title": "Review semantic HTML5 accessibility", "priority": "Medium", "completed": true },
+    { "id": 3, "title": "Update README documentation", "priority": "Low", "completed": false },
+    { "id": 4, "title": "Fix form validation border styles", "priority": "High", "completed": false },
+    { "id": 5, "title": "Refactor jQuery click handlers", "priority": "Medium", "completed": true },
+    { "id": 6, "title": "Archive old sprint notes", "priority": "Low", "completed": true }
+  ]
+}

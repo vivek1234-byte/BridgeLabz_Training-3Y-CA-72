@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1 – Welcome Page Greeting</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f4f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        header, main, footer {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding-top: 36px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+            margin-bottom: 20px;
+        }
+        #greetingBanner {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            padding: 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        #greetingBanner:hover { transform: translateY(-2px); }
+        #greetingTitle { margin: 0 0 6px; font-size: 1.8rem; }
+        #greetingSub { margin: 0; opacity: 0.92; }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        button.secondary { background: #475569; }
+        button.outline {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        button:hover { opacity: 0.92; }
+        #welcomeMessage {
+            margin-top: 18px;
+            padding: 16px;
+            border-left: 4px solid #2563eb;
+            background: #eff6ff;
+            border-radius: 6px;
+        }
+        .quote-list {
+            padding-left: 20px;
+            margin: 10px 0 0;
+        }
+        .quote-list li {
+            padding: 6px 0;
+            cursor: pointer;
+            color: #334155;
+        }
+        .quote-list li.active-quote {
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dynamic Welcome Portal</h1>
+        <p>Click the greeting banner, switch to a motivational quote, or toggle the welcome message.</p>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="greetingTitle">
+            <article id="greetingBanner" title="Click me for an alert">
+                <h2 id="greetingTitle">Loading greeting...</h2>
+                <p id="greetingSub">Checking time of day...</p>
+            </article>
+
+            <div class="controls">
+                <button id="changeGreetingBtn" type="button">Change Greeting</button>
+                <button id="toggleWelcomeBtn" class="secondary" type="button">Toggle Welcome Message</button>
+                <button id="resetGreetingBtn" class="outline" type="button">Reset Time Greeting</button>
+            </div>
+
+            <aside id="welcomeMessage">
+                <strong>Welcome aboard!</strong> Explore today's updates, pick a quote below, or click the greeting banner above.
+            </aside>
+        </section>
+
+        <section class="card" aria-labelledby="quotesHeading">
+            <h3 id="quotesHeading">Motivational Quotes Library (Click any to preview)</h3>
+            <ol id="quoteCollection" class="quote-list">
+                <li>Small daily improvements over time lead to stunning results.</li>
+                <li>Code is like humor. When you have to explain it, it is bad.</li>
+                <li>Focus on being productive instead of busy.</li>
+                <li>Every expert was once a beginner who refused to quit.</li>
+                <li>Great software is built one thoughtful function at a time.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 9 – Q1: Welcome Page Greeting (jQuery)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q1_WelcomePageGreeting.js"></script>
+</body>
+</html>

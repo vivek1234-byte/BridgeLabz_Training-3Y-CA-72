@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 – Special Offer Banner</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        button.accent { background: #2563eb; }
+        button.warn { background: #dc2626; }
+        button.success { background: #16a34a; }
+        .spotlight-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+            margin-bottom: 22px;
+        }
+        .spotlight-stage {
+            position: relative;
+            min-height: 92px;
+        }
+        .rotator-slide {
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: center;
+        }
+        .rotator-slide.active { display: block; }
+        .banner-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .offer-banner {
+            padding: 18px 20px;
+            border-radius: 10px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .offer-1 { background: linear-gradient(135deg, #2563eb, #1e40af); }
+        .offer-2 { background: linear-gradient(135deg, #059669, #047857); }
+        .offer-3 { background: linear-gradient(135deg, #d97706, #b45309); }
+        .offer-4 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .offer-5 { background: linear-gradient(135deg, #db2777, #9d174d); }
+        .hide-single {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Special Offer Banners</h1>
+        <p>Control promotional banners with Hide/Show, Slide Up/Down, Fade In/Out, and automatic 5-second rotation.</p>
+    </header>
+
+    <main>
+        <section class="spotlight-box" aria-label="Auto rotating spotlight banner">
+            <h2>Auto-Rotating Spotlight (Every 5 Seconds)</h2>
+            <div class="spotlight-stage">
+                <article class="rotator-slide offer-1 active">Offer 1: Flat 25% OFF on Laptops – Code: TECH25</article>
+                <article class="rotator-slide offer-2">Offer 2: Free Express Shipping on Orders Over $50</article>
+                <article class="rotator-slide offer-3">Offer 3: Buy 1 Get 1 50% OFF on Accessories</article>
+                <article class="rotator-slide offer-4">Offer 4: Student Discount – Extra 15% OFF All Year</article>
+                <article class="rotator-slide offer-5">Offer 5: Weekend Flash Deal – Audio Gear Up to 40% OFF</article>
+            </div>
+        </section>
+
+        <section aria-label="Banner controls and list">
+            <div class="controls">
+                <button id="hideSpecificBtn" class="warn" type="button">Hide Flash &amp; Student Banners</button>
+                <button id="showAllBtn" class="success" type="button">Show Hidden Banners</button>
+                <button id="slideUpBtn" class="accent" type="button">Slide Up</button>
+                <button id="slideDownBtn" class="accent" type="button">Slide Down</button>
+                <button id="fadeOutBtn" type="button">Fade Out</button>
+                <button id="fadeInBtn" type="button">Fade In</button>
+            </div>
+
+            <div id="bannerContainer" class="banner-list">
+                <article class="offer-banner offer-1" data-category="tech">
+                    <span><strong>Tech Deal:</strong> 25% OFF Ultrabooks</span>
+                    <button class="hide-single" type="button">Hide</button>
+                </article>
+                <article class="offer-banner offer-2" data-category="shipping">
+                    <span><strong>Free Delivery:</strong> Zero shipping fees today</span>
+                    <button class="hide-single" type="button">Hide</button>
+                </article>
+                <article class="offer-banner offer-3" data-category="bundle">
+                    <span><strong>Bundle Saver:</strong> Mouse + Keyboard Combo</span>
+                    <button class="hide-single" type="button">Hide</button>
+                </article>
+                <article class="offer-banner offer-4" data-category="student">
+                    <span><strong>Student Special:</strong> Verify .edu for 15% OFF</span>
+                    <button class="hide-single" type="button">Hide</button>
+                </article>
+                <article class="offer-banner offer-5" data-category="flash">
+                    <span><strong>Flash Sale:</strong> Studio Headphones 40% OFF</span>
+                    <button class="hide-single" type="button">Hide</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 9 – Q4: Special Offer Banner (jQuery)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q4_SpecialOfferBanner.js"></script>
+</body>
+</html>

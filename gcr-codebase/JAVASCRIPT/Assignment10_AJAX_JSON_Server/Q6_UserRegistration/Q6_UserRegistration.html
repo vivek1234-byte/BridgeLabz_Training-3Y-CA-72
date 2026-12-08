@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q6 – User Registration With Duplicate Check (Axios)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            margin-bottom: 18px;
+        }
+        .form-group { margin-bottom: 14px; }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.96rem;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .feedback {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .feedback.error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .feedback.success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+        .user-list {
+            margin: 10px 0 0;
+            padding-left: 20px;
+            color: #475569;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>User Registration (Axios)</h1>
+        <p>Checks duplicate emails via <code>GET /users?email=...</code> before submitting <code>POST /users</code> on port 3006.</p>
+    </header>
+
+    <main>
+        <section class="card" aria-label="Registration form">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="nameInput">Full Name</label>
+                    <input id="nameInput" type="text" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput">Email Address</label>
+                    <input id="emailInput" type="email" placeholder="e.g., alice@gmail.com" required>
+                </div>
+
+                <button type="submit">Register User</button>
+            </form>
+
+            <div id="statusMessage" class="feedback" role="status"></div>
+        </section>
+
+        <section class="card" aria-label="Registered users">
+            <h2>Registered Users</h2>
+            <ul id="registeredUsersList" class="user-list">
+                <li>Loading users...</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 10 – Q6: User Registration With Duplicate Check (Port 3006)</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="Q6_UserRegistration.js"></script>
+</body>
+</html>

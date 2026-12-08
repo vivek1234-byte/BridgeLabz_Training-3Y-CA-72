@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q5 – College Timetable Viewer (Fetch + Dynamic Rendering)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        .day-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        select {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.96rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        .empty-msg {
+            padding: 20px;
+            text-align: center;
+            color: #475569;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .error-msg {
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>College Timetable Viewer</h1>
+        <p>Select a weekday to fetch scheduled lectures dynamically from <code>http://localhost:3005/timetable</code>.</p>
+    </header>
+
+    <main>
+        <section class="card" aria-label="Weekday timetable">
+            <div class="day-selector">
+                <label for="weekdaySelect"><strong>Select Day:</strong></label>
+                <select id="weekdaySelect">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
+
+            <div id="timetableOutput" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 10 – Q5: College Timetable Viewer (Port 3005)</p>
+    </footer>
+
+    <script src="Q5_TimetableViewer.js"></script>
+</body>
+</html>

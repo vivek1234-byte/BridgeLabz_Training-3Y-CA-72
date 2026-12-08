@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q5 – Team Members Directory</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        button.secondary { background: #475569; }
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 18px;
+        }
+        .department {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px;
+            transition: background-color 0.2s ease;
+        }
+        .dept-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .dept-header h2 { margin: 0; font-size: 1.2rem; }
+        .manager {
+            padding: 12px;
+            border-radius: 8px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .reports-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .employee {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .contact-info {
+            display: none;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 4px;
+            padding: 6px 10px;
+            background: #f1f5f9;
+            border-radius: 6px;
+        }
+        .highlight-report {
+            background: #fef3c7 !important;
+            border-color: #f59e0b !important;
+        }
+        .highlight-sibling {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+        .dept-member-bg {
+            background: #e0f2fe;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Team Members Directory</h1>
+        <p>Click a manager to highlight direct reports, hover an employee for contact info, click a department header to tint its members, or highlight random sibling employees.</p>
+    </header>
+
+    <main>
+        <div class="toolbar">
+            <button id="randomEmployeeBtn" type="button">Highlight Random Employee's Siblings</button>
+            <button id="resetDirectoryBtn" class="secondary" type="button">Reset Highlights</button>
+        </div>
+
+        <section class="directory-grid" aria-label="Departments">
+            <article class="department">
+                <div class="dept-header">
+                    <h2>Engineering Department</h2>
+                    <button class="toggle-team-btn secondary" type="button">Collapse Team</button>
+                </div>
+                <div class="manager" data-manager="alice">Manager: Alice Carter (VP Engineering)</div>
+                <ul class="reports-list">
+                    <li class="employee" data-manager="alice">Bob Martin – Frontend Lead</li>
+                    <li class="contact-info">Email: bob.martin@company.com | Ext: 201</li>
+
+                    <li class="employee" data-manager="alice">Clara Diaz – Backend Engineer</li>
+                    <li class="contact-info">Email: clara.diaz@company.com | Ext: 202</li>
+
+                    <li class="employee" data-manager="alice">David Kim – DevOps Specialist</li>
+                    <li class="contact-info">Email: david.kim@company.com | Ext: 203</li>
+                </ul>
+            </article>
+
+            <article class="department">
+                <div class="dept-header">
+                    <h2>Product &amp; Design Department</h2>
+                    <button class="toggle-team-btn secondary" type="button">Collapse Team</button>
+                </div>
+                <div class="manager" data-manager="elena">Manager: Elena Ross (Head of Design)</div>
+                <ul class="reports-list">
+                    <li class="employee" data-manager="elena">Farah Ali – UX Researcher</li>
+                    <li class="contact-info">Email: farah.ali@company.com | Ext: 301</li>
+
+                    <li class="employee" data-manager="elena">Gavin Patel – UI Designer</li>
+                    <li class="contact-info">Email: gavin.patel@company.com | Ext: 302</li>
+
+                    <li class="employee" data-manager="elena">Hannah Lee – Product Analyst</li>
+                    <li class="contact-info">Email: hannah.lee@company.com | Ext: 303</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 9 – Q5: Team Members Directory (jQuery)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q5_TeamMembersDirectory.js"></script>
+</body>
+</html>

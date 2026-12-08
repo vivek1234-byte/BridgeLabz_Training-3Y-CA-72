@@ -1,0 +1,10 @@
+{
+  "employees": [
+    { "id": 1, "name": "Alice Carter", "status": "active" },
+    { "id": 2, "name": "Bob Martin", "status": "inactive" },
+    { "id": 3, "name": "Clara Diaz", "status": "active" },
+    { "id": 4, "name": "David Kim", "status": "active" },
+    { "id": 5, "name": "Elena Ross", "status": "inactive" },
+    { "id": 6, "name": "Farah Ali", "status": "active" }
+  ]
+}

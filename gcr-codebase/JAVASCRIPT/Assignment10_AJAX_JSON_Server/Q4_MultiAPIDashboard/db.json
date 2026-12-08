@@ -1,0 +1,26 @@
+{
+  "users": [
+    { "id": 1, "name": "Alice Carter", "email": "alice@example.com" },
+    { "id": 2, "name": "Bob Martin", "email": "bob@example.com" },
+    { "id": 3, "name": "Clara Diaz", "email": "clara@example.com" },
+    { "id": 4, "name": "David Kim", "email": "david@example.com" },
+    { "id": 5, "name": "Elena Ross", "email": "elena@example.com" }
+  ],
+  "orders": [
+    { "id": 101, "userId": 1, "total": 129.99 },
+    { "id": 102, "userId": 2, "total": 89.50 },
+    { "id": 103, "userId": 3, "total": 240.00 },
+    { "id": 104, "userId": 1, "total": 54.25 },
+    { "id": 105, "userId": 4, "total": 199.00 },
+    { "id": 106, "userId": 5, "total": 75.00 }
+  ],
+  "products": [
+    { "id": 1, "name": "Laptop Stand", "price": 39.99 },
+    { "id": 2, "name": "Wireless Mouse", "price": 49.99 },
+    { "id": 3, "name": "Mechanical Keyboard", "price": 119.00 },
+    { "id": 4, "name": "USB-C Cable", "price": 14.99 },
+    { "id": 5, "name": "Webcam HD", "price": 89.00 },
+    { "id": 6, "name": "Desk Mat", "price": 24.50 },
+    { "id": 7, "name": "Monitor Light Bar", "price": 59.00 }
+  ]
+}

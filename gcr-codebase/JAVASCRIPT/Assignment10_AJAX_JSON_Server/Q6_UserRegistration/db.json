@@ -1,0 +1,9 @@
+{
+  "users": [
+    { "id": 1, "name": "Alice Carter", "email": "alice@gmail.com" },
+    { "id": 2, "name": "Bob Martin", "email": "bob@gmail.com" },
+    { "id": 3, "name": "Clara Diaz", "email": "clara@gmail.com" },
+    { "id": 4, "name": "David Kim", "email": "david@gmail.com" },
+    { "id": 5, "name": "Elena Ross", "email": "elena@gmail.com" }
+  ]
+}

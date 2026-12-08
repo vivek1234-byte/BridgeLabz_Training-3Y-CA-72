@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q2 – Product Highlight</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .product-card {
+            position: relative;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+        .product-card.highlighted {
+            background: #fef9c3;
+            border-color: #eab308;
+        }
+        .product-card.discounted-item {
+            box-shadow: inset 0 4px 0 #16a34a;
+        }
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .favorite-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .favorite-btn.selected {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .badge-discount { background: #dcfce7; color: #166534; }
+        .badge-oos { background: #fee2e2; color: #991b1b; }
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .product-details {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>TechGear Storefront</h1>
+        <p>Click a product to highlight it, hover to view specs, click the heart to favorite, or click an out-of-stock item.</p>
+    </header>
+
+    <main>
+        <section class="product-grid" aria-label="Product catalog">
+            <article class="product-card" data-discount="20%" data-stock="12">
+                <div class="product-header">
+                    <h2>Wireless Headphones</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite Wireless Headphones">&#9829;</button>
+                </div>
+                <span class="badge badge-discount">20% OFF</span>
+                <p class="price">$79.99</p>
+                <div class="product-details">
+                    <p>Active noise cancellation, 30-hour battery life, USB-C fast charging.</p>
+                </div>
+            </article>
+
+            <article class="product-card" data-stock="5">
+                <div class="product-header">
+                    <h2>Mechanical Keyboard</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite Mechanical Keyboard">&#9829;</button>
+                </div>
+                <p class="price">$119.00</p>
+                <div class="product-details">
+                    <p>Hot-swappable tactile switches, aluminum frame, per-key RGB backlight.</p>
+                </div>
+            </article>
+
+            <article class="product-card" data-discount="15%" data-stock="0">
+                <div class="product-header">
+                    <h2>4K Webcam Pro</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite 4K Webcam Pro">&#9829;</button>
+                </div>
+                <span class="badge badge-discount">15% OFF</span>
+                <span class="badge badge-oos">Out of Stock</span>
+                <p class="price">$149.50</p>
+                <div class="product-details">
+                    <p>Sony STARVIS sensor, dual studio microphones, auto low-light correction.</p>
+                </div>
+            </article>
+
+            <article class="product-card" data-stock="18">
+                <div class="product-header">
+                    <h2>Ergonomic Mouse</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite Ergonomic Mouse">&#9829;</button>
+                </div>
+                <p class="price">$54.00</p>
+                <div class="product-details">
+                    <p>Vertical grip comfort, 4000 DPI optical sensor, multi-device Bluetooth.</p>
+                </div>
+            </article>
+
+            <article class="product-card" data-discount="30%" data-stock="7">
+                <div class="product-header">
+                    <h2>USB-C Docking Hub</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite USB-C Docking Hub">&#9829;</button>
+                </div>
+                <span class="badge badge-discount">30% OFF</span>
+                <p class="price">$45.00</p>
+                <div class="product-details">
+                    <p>Dual 4K HDMI, 100W Power Delivery pass-through, Gigabit Ethernet.</p>
+                </div>
+            </article>
+
+            <article class="product-card" data-stock="0">
+                <div class="product-header">
+                    <h2>Portable SSD 2TB</h2>
+                    <button class="favorite-btn" type="button" aria-label="Favorite Portable SSD 2TB">&#9829;</button>
+                </div>
+                <span class="badge badge-oos">Out of Stock</span>
+                <p class="price">$189.00</p>
+                <div class="product-details">
+                    <p>NVMe 1050 MB/s read speed, IP65 water and dust resistant casing.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 9 – Q2: Product Highlight (jQuery)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q2_ProductHighlight.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "timetable": [
+    { "id": 1, "day": "Monday", "subject": "Data Structures & Algorithms", "faculty": "Dr. A. Sharma", "time": "09:00 AM - 10:00 AM" },
+    { "id": 2, "day": "Monday", "subject": "Web Technologies (HTML/CSS/JS)", "faculty": "Prof. N. Verma", "time": "10:15 AM - 11:15 AM" },
+    { "id": 3, "day": "Tuesday", "subject": "Database Management Systems", "faculty": "Dr. R. Iyer", "time": "09:00 AM - 10:00 AM" },
+    { "id": 4, "day": "Wednesday", "subject": "Operating Systems", "faculty": "Prof. S. Kulkarni", "time": "11:30 AM - 12:30 PM" },
+    { "id": 5, "day": "Thursday", "subject": "Computer Networks", "faculty": "Dr. M. Patel", "time": "02:00 PM - 03:00 PM" },
+    { "id": 6, "day": "Friday", "subject": "React & Modern Frontend Lab", "faculty": "Prof. N. Verma", "time": "01:00 PM - 03:00 PM" }
+  ]
+}

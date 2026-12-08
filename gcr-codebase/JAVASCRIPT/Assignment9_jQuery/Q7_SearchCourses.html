@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q7 – Search Courses</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            margin-bottom: 14px;
+        }
+        #courseSearch {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #475569;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        .status-line {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+        .course-list {
+            display: grid;
+            gap: 12px;
+        }
+        .course-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .course-title { margin: 0 0 6px; font-size: 1.15rem; }
+        .course-meta { margin: 0; color: #475569; font-size: 0.92rem; }
+        #emptyMessage {
+            display: none;
+            text-align: center;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 10px;
+            color: #64748b;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Online Course Catalog</h1>
+        <p>Type in the search box to filter courses in real time, highlight matches, and view live counts.</p>
+    </header>
+
+    <main>
+        <section class="search-bar" aria-label="Course search">
+            <input id="courseSearch" type="text" placeholder="Search courses (e.g., JavaScript, React, Python)...">
+            <button id="clearSearchBtn" type="button">Clear Search</button>
+        </section>
+
+        <p id="courseCount" class="status-line">Showing 6 of 6 courses</p>
+
+        <section id="courseList" class="course-list" aria-label="Courses">
+            <article class="course-card">
+                <h2 class="course-title">Modern JavaScript ES6+ Bootcamp</h2>
+                <p class="course-meta">Instructor: Sarah Jenkins | Duration: 8 Weeks | Level: Intermediate</p>
+            </article>
+            <article class="course-card">
+                <h2 class="course-title">jQuery &amp; DOM Mastery</h2>
+                <p class="course-meta">Instructor: Mark Rivera | Duration: 4 Weeks | Level: Beginner</p>
+            </article>
+            <article class="course-card">
+                <h2 class="course-title">React Frontend Architecture</h2>
+                <p class="course-meta">Instructor: Priya Nair | Duration: 10 Weeks | Level: Intermediate</p>
+            </article>
+            <article class="course-card">
+                <h2 class="course-title">Python Data Science &amp; Analytics</h2>
+                <p class="course-meta">Instructor: Liam Chen | Duration: 12 Weeks | Level: Beginner</p>
+            </article>
+            <article class="course-card">
+                <h2 class="course-title">REST APIs with Node.js &amp; Express</h2>
+                <p class="course-meta">Instructor: Elena Gomez | Duration: 6 Weeks | Level: Advanced</p>
+            </article>
+            <article class="course-card">
+                <h2 class="course-title">Responsive CSS Grid &amp; Flexbox</h2>
+                <p class="course-meta">Instructor: Noah Brooks | Duration: 5 Weeks | Level: Beginner</p>
+            </article>
+        </section>
+
+        <p id="emptyMessage">No courses match your search query.</p>
+    </main>
+
+    <footer>
+        <p>Assignment 9 – Q7: Search Courses (jQuery)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q7_SearchCourses.js"></script>
+</body>
+</html>

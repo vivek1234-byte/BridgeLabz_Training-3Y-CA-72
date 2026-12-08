@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1 – Real-Time Live Search (jQuery AJAX)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .search-box {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            margin-bottom: 16px;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        #loadingIndicator {
+            display: none;
+            margin-top: 10px;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .product-card img {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .product-name { margin: 0 0 6px; font-size: 1.05rem; }
+        .product-price { margin: 0; font-weight: 700; color: #16a34a; }
+        .status-msg {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+        .error-msg {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Real-Time Product Search</h1>
+        <p>Powered by jQuery AJAX against JSON Server on <code>http://localhost:3001/products</code></p>
+    </header>
+
+    <main>
+        <section class="search-box" aria-label="Live product search">
+            <input id="searchInput" type="search" placeholder="Search products (e.g., Keyboard, Mouse, SSD)...">
+            <div id="loadingIndicator">Searching products...</div>
+        </section>
+
+        <section id="resultsContainer" class="results-grid" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <p>Assignment 10 – Q1: Real-Time Live Search (Port 3001)</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="Q1_LiveSearch.js"></script>
+</body>
+</html>

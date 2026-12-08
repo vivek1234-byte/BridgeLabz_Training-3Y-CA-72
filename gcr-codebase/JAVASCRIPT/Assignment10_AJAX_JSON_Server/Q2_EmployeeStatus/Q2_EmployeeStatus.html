@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q2 – Employee Status Dashboard (XMLHttpRequest + PATCH)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        #errorBanner {
+            display: none;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .status-active { background: #dcfce7; color: #166534; }
+        .status-inactive { background: #fee2e2; color: #991b1b; }
+        .toggle-btn {
+            padding: 7px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #ffffff;
+            background: #2563eb;
+            font-size: 0.88rem;
+        }
+        .toggle-btn.deactivate { background: #dc2626; }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Employee Status Dashboard</h1>
+        <p>Uses <code>XMLHttpRequest</code> for <code>GET</code> and <code>PATCH</code> updates against <code>http://localhost:3002/employees</code>.</p>
+    </header>
+
+    <main>
+        <section class="card" aria-label="Employee status table">
+            <div id="errorBanner" role="alert"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                    <tr><td colspan="4">Loading employees...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 10 – Q2: Employee Status Dashboard (Port 3002)</p>
+    </footer>
+
+    <script src="Q2_EmployeeStatus.js"></script>
+</body>
+</html>

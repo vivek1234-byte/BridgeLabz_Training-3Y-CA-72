@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 – Multi-API Dashboard (Fetch + Promise.all)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        header, main, footer {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header { text-align: center; }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+        button.warn { background: #d97706; }
+        #warningBanner {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid #f59e0b;
+            font-weight: 600;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .metric-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        .metric-label {
+            margin: 0 0 8px;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .metric-value {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .skeleton {
+            height: 38px;
+            width: 80px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Multi-API Dashboard</h1>
+        <p>Loads <code>/users</code>, <code>/orders</code>, and <code>/products</code> concurrently using <code>Fetch</code> + <code>Promise.all</code> on port 3004.</p>
+    </header>
+
+    <main>
+        <div class="actions">
+            <button id="reloadBtn" type="button">Reload Dashboard</button>
+            <button id="simulateFailureBtn" class="warn" type="button">Simulate Partial API Failure</button>
+        </div>
+
+        <div id="warningBanner" role="alert"></div>
+
+        <section class="metrics-grid" aria-label="Dashboard statistics">
+            <article class="metric-card">
+                <h2 class="metric-label">Total Users</h2>
+                <div id="usersMetric" class="metric-value"><div class="skeleton"></div></div>
+            </article>
+            <article class="metric-card">
+                <h2 class="metric-label">Total Orders</h2>
+                <div id="ordersMetric" class="metric-value"><div class="skeleton"></div></div>
+            </article>
+            <article class="metric-card">
+                <h2 class="metric-label">Total Products</h2>
+                <div id="productsMetric" class="metric-value"><div class="skeleton"></div></div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Assignment 10 – Q4: Multi-API Dashboard (Port 3004)</p>
+    </footer>
+
+    <script src="Q4_MultiAPIDashboard.js"></script>
+</body>
+</html>

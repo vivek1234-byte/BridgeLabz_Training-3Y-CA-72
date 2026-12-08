@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 79.99,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23dbeafe'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%231e3a8a' text-anchor='middle'>Headphones</text></svg>"
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "price": 119.00,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23e0e7ff'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%23312e81' text-anchor='middle'>Keyboard</text></svg>"
+    },
+    {
+      "id": 3,
+      "name": "4K Ultra HD Monitor",
+      "price": 329.50,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23dcfce7'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%2314532d' text-anchor='middle'>4K Monitor</text></svg>"
+    },
+    {
+      "id": 4,
+      "name": "Ergonomic Wireless Mouse",
+      "price": 49.99,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23fef3c7'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%2378350f' text-anchor='middle'>Mouse</text></svg>"
+    },
+    {
+      "id": 5,
+      "name": "USB-C Multiport Hub",
+      "price": 44.00,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23f3e8ff'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%23581c87' text-anchor='middle'>USB-C Hub</text></svg>"
+    },
+    {
+      "id": 6,
+      "name": "Portable SSD 1TB",
+      "price": 109.99,
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90' viewBox='0 0 120 90'><rect width='120' height='90' rx='10' fill='%23ffe4e6'/><text x='60' y='50' font-family='Arial' font-size='13' font-weight='bold' fill='%23881337' text-anchor='middle'>1TB SSD</text></svg>"
+    }
+  ]
+}
